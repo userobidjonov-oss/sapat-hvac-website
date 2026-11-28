@@ -2861,3 +2861,45 @@ html[lang="ar"] .hero__headline { line-height: 1.25; }
   [dir="rtl"] .hero__badge:not(.hero__badge--alt) { right: var(--sp-4); left: auto; }
   [dir="rtl"] .hero__badge--alt { left: var(--sp-4); right: auto; }
 }
+
+/* Tablet portrait (560–768px): keep two columns instead of the phone
+   single-column stack, so service and project lists stay a sensible length. */
+@media (min-width: 560px) and (max-width: 768px) {
+  .services__grid,
+  .services__grid--two { grid-template-columns: repeat(2, 1fr); }
+  .projects__grid { grid-template-columns: repeat(2, 1fr); }
+  .project-card--featured { grid-column: span 2; }
+  .process__timeline { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .services__grid--two { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 560px) and (max-width: 768px) {
+  /* Gallery: a centred card with neighbours peeking, not one giant clip */
+  .work__track { grid-auto-columns: 44vw; padding-inline: 28vw; }
+}
+/* Tablets: an odd last service card spans the row (image beside text)
+   instead of leaving an empty cell next to it. */
+@media (min-width: 560px) and (max-width: 1024px) {
+  .services__grid > .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .services__grid > .service-card:last-child:nth-child(odd) .service-card__img-wrap {
+    flex: 0 0 calc(50% - var(--sp-6) / 2);
+  }
+  .services__grid > .service-card:last-child:nth-child(odd) .service-card__body {
+    justify-content: center;
+  }
+}
+
+/* Respect the hidden attribute everywhere (the form "Opening WhatsApp…"
+   notice was showing before the form was sent because of display:flex). */
+[hidden] { display: none !important; }
+
+/* Tablets/laptops: the fixed contact buttons sit over the footer's last
+   column; keep footer content clear of them. */
+@media (min-width: 769px) and (max-width: 1440px) {
+  .footer__inner,
+  .footer__bottom-inner { padding-inline-end: 72px; }
+}
