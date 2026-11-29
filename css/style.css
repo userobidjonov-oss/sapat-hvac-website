@@ -2903,3 +2903,6 @@ html[lang="ar"] .hero__headline { line-height: 1.25; }
   .footer__inner,
   .footer__bottom-inner { padding-inline-end: 72px; }
 }
+
+/* About: show the desk (drawings, tools), not only the sky */
+.about__img { object-position: 50% 78%; }
