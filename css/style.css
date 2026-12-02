@@ -2906,3 +2906,45 @@ html[lang="ar"] .hero__headline { line-height: 1.25; }
 
 /* About: show the desk (drawings, tools), not only the sky */
 .about__img { object-position: 50% 78%; }
+
+/* ================================================================
+   2026-12-02 design pass: contrast, touch targets, rhythm, mobile
+================================================================ */
+/* Contrast: small text on charcoal must reach >= 4.5:1 */
+body:not(.light-mode) .brand-sub { font-size: 0.66rem; color: rgba(255,255,255,0.72); }
+body:not(.light-mode) .hero__badge-label { color: rgba(255,255,255,0.78); }
+body:not(.light-mode) .trust-strip__item span { color: rgba(255,255,255,0.72); }
+body:not(.light-mode) .footer__tagline { color: rgba(255,255,255,0.72); }
+body:not(.light-mode) .footer__bottom-inner p { color: rgba(255,255,255,0.62); }
+
+/* Touch targets: at least 44px tall for links people tap */
+.lang-switch a { min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.lang-switch--mobile a { min-height: 44px; min-width: 52px; }
+.service-card__link,
+.project-card__link { min-height: 44px; }
+
+/* Rhythm: alternate two charcoal tones so sections don't blur together */
+body:not(.light-mode) .services,
+body:not(.light-mode) .projects,
+body:not(.light-mode) .process { background-color: #1D2B34; }
+
+/* Trust strip: 4 items on one row on desktop */
+@media (min-width: 1025px) {
+  .trust-strip__list { flex-wrap: nowrap; justify-content: space-between; }
+}
+
+/* Mobile: compact horizontal service cards (image left, text right) */
+@media (max-width: 559px) {
+  .services__grid { gap: var(--sp-4); }
+  .services__grid > .service-card { flex-direction: row; }
+  .services__grid > .service-card .service-card__img-wrap {
+    flex: 0 0 36%; aspect-ratio: auto; min-height: 100%;
+  }
+  .services__grid > .service-card .service-card__body { padding: var(--sp-4); }
+  .services__grid > .service-card .service-card__cat { display: none; }
+  .services__grid > .service-card .service-card__title { font-size: 1.05rem; margin-bottom: var(--sp-2); }
+  .services__grid > .service-card .service-card__desc {
+    font-size: 0.84rem; line-height: 1.5; margin-bottom: var(--sp-2);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+}
